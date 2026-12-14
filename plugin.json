@@ -1,0 +1,28 @@
+{
+  "name": "Foxhole",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Fxtz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "FOXHOLE",
+  "knobs": [
+    { "parameter": 3, "label": "Duration" },
+    { "parameter": 1, "label": "Size" },
+    { "parameter": 4, "label": "Mix" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 5, "label": "Pitch" },
+    { "parameter": 6, "label": "Thresh" },
+    { "parameter": 2, "label": "Preamp" }
+  ],
+  "file32": "VST/foxhole-arm32.so",
+  "file64": "VST/foxhole-arm64.so",
+  "description": "A buffer / granular repeat pedal: it grabs a grain of what you play (200-600 ms) and repeats it for 100 ms to 10 s, captured continuously, on a threshold or by hand, with stutter, rising, falling, wobbling or random pitch, a preamp you can clip, a filter, EXP depth knobs and a BENT page.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}
