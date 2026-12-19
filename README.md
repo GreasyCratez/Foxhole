@@ -1,5 +1,7 @@
 # Foxhole
 
+![Foxhole](docs/screenshots/foxhole.png)
+
 A buffer / granular repeat pedal for Akai MPC standalones, in the style of the Charlie Foxtrot. It grabs a grain of
 what you play (200-600 ms) and repeats it for anything from 100 ms to 10 s, with stutter, rising, falling, wobbling or
 random pitch. Captures happen continuously, when you play past a threshold, or by hand. GreasyCratez, MIT licence.
