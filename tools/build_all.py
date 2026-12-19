@@ -39,6 +39,9 @@ def main():
     step("skin: the pedal face + outboard panel, EXP page, BENT page",
          [sys.executable, os.path.join(HERE, "make_skin.py"), os.path.join(PROJ, "build", "params.json"),
           os.path.join(PROJ, "skins"), "--preview", os.path.join(PROJ, "docs", "skin-preview")])
+    logo = os.path.join(PROJ, "..", "GreasyCratez-Handbook", "tools", "logo_check.py")
+    if os.path.isfile(logo):   # the family logo is the Greasy.wtf mark, never typed text (user, 2026-12-18)
+        step("logo: the Greasy.wtf mark, no text logo (handbook tools/logo_check.py)", [sys.executable, logo, PROJ])
     step("LED glow: status LEDs read at a glance (led_glow.py)",
          [sys.executable, os.path.join(HERE, "led_glow.py"), os.path.join(PROJ, "skins"),
           "--preview", os.path.join(PROJ, "docs", "skin-preview"),

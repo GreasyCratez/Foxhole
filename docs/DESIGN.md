@@ -124,3 +124,22 @@ Still differs, and why:
 - CPU on the PC: worst case (everything on) about 0.6 % of one core.
 - Level check (`briefs/level_check.exe`): defaults +0.2 / +0.1 dB against bypass, programs -1.0..+2.3 dB, highest
   peak 0.87.
+
+## 3D face (0.2.0, 2026-12-18)
+
+Skin only. The 0.1.x face made 3D by the handbook route (pedal-3d-process.md, desk-and-margins.md). Same layout,
+colours, lettering, fox skull, lamps and groove-grain spin.
+
+- `tools/face_geom.py` holds positions, `tools/face_paint.py` the flat print (`chassis/face.png`), `tools/render_pedal.py`
+  the box, six fluted knobs, footswitch, lamp bezels and jacks (`chassis/pedal.png`, `anchors.json`), the desk
+  (`--desk`, `desk.png`) and the deck knob (`--knob`, `deck_knob.png`). `build_all.py` needs no Blender.
+  Re-bake: `python tools/face_paint.py`, `python tools/desk_wood.py --out build/desk`, then
+  `blender -b -P tools/render_pedal.py` three times (plain, `-- --desk`, `-- --knob`; add `--cpu` if the GPU is full).
+- The pedal's knobs carry pointers only, drawn from the anchors in the plate's perspective. The dark value pills are
+  gone from the face (the real pedal has none); values are on the control deck beside it.
+- The deck (a sheet of the same flake metal) holds the Q-Link columns, A to D, in the same parameters as 0.1.2.
+  `Q-Links.json` is byte-identical.
+- Changes to the print: the typed GREASYCRATEZ in the channel is now the Greasy.wtf mark (house rule 2026-12-18); the
+  channel is a little wider and shorter to fit it; legends and arrows sit a little further out, so the standing knobs
+  do not hide them; the CLIP lamp is back near its photo position, higher than in 0.1.2.
+- Not seen on an MPC screen.

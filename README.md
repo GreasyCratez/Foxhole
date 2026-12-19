@@ -20,7 +20,7 @@ random pitch. Captures happen continuously, when you play past a threshold, or b
 the pedal's "hold the stomp and turn" assignment, made visible. The **Filter** on the wet (Off / LP / BP / HP, Tone,
 Reso) is our reading of the pedal's filter-type selection.
 
-**Ours, on the outboard panel:**
+**Ours, on the control deck:**
 
 - **HOLD** keeps the current repeat forever.
 - **CAPTURE** fires a repeat now, in any mode.
@@ -49,23 +49,24 @@ Wander, Bent: Scatterbrain, Bent: Hall of Mirrors, Bent: Brownout.
 
 ## Look
 
-0.1.1 has the hand-drawn skin (`tools/make_skin.py`, from `build/params.json`, plus `tools/bent_spec.py` for BENT):
+0.2.0 has the 3D skin (`tools/make_skin.py`, from the checked-in plates in `tools/chassis/`; `tools/bent_spec.py` for
+BENT). `tools/face_paint.py` paints the print, `tools/render_pedal.py` bakes it in Blender; neither is needed to build.
 
-- **PEDAL**: the Charlie Foxtrot face, drawn from a front photo. Taupe flake metal with a sky-blue border and the
-  mark channel at the lower left. Six black scalloped knobs carry the pedal's own lettering and legends (R, ST, the
-  pitch arrows, CC, MAN TRIG). There is a red CLIP LED, the hex-nut stomp with its LED in the skull's eye, and the
-  jacks with EXP/CV and 9VDC printed upright.
+- **PEDAL**: the pedal as a 3D object on a butcher-block desk, after a front photo of the real one. A die-cast box in
+  taupe flake with a sky-blue border, six black fluted knobs with the pedal's own lettering and legends (R, ST, the
+  pitch arrows, CC, MAN TRIG), a red CLIP lamp, the hex-nut footswitch with its lamp in the skull's eye, side jacks.
   - Our spin: the maker's orange halftone marks become grains along record grooves spiralling around the title.
-    A fox skull replaces the horned skull, FOXHOLE replaces the name, and GREASYCRATEZ runs up the channel.
-  - The outboard panel to the right is marked OURS. It holds Grain, Reverse, Spread, Expression, the Hold / Capture /
-    Trails / Sync keys and Level.
-- **EXP**: the EXP/CV assignment made visible. An expression treadle, four bipolar depth knobs (noon = not assigned)
-  and the repeat filter (OFF / LP / BP / HP segment keys, Tone, Reso).
+    A fox skull replaces the horned skull, FOXHOLE replaces the name, and the Greasy.wtf mark runs down the channel.
+  - The control deck to the right is a sheet of the same flake metal. It holds the Q-Link columns with their values:
+    the pedal's six knobs (A, B, C), then ours, marked OURS: Grain, Reverse, Spread, Expression (D), the Hold /
+    Capture / Trails / Sync keys and Level.
+- **EXP**: the EXP/CV assignment made visible, on the same desk and sheet. An expression treadle, four bipolar depth
+  knobs (noon = not assigned) and the repeat filter (OFF / LP / BP / HP segment keys, Tone, Reso).
 - **BENT**: REV GC-74, sage mask, a dancing fox. Bit Rot, Crystal, Scatter, Loopback | Sag, Ghost, RAM, Bend.
 
-Q-Links run in vertical columns on every page. On PEDAL they are A Size/Preamp, B Duration/Mix, C Pitch Mode/Thresh
-and D Grain/Reverse/Spread/Expression. The stomp and the outboard keys are touch-only there, because a column frame
-reaching the stomp would cut the title. Program Mode Q-Links carry all 16 controls of the brief's map.
+Q-Links run in vertical columns on every page. On PEDAL the frames are on the control deck: A Size/Preamp, B
+Duration/Mix, C Pitch Mode/Thresh and D Grain/Reverse/Spread/Expression. The knobs and footswitch on the pedal, the
+deck keys and Level are touch controls. Program Mode Q-Links carry all 16 controls of the brief's map.
 
 The CLIP LED cannot show live clipping, because a plugin cannot drive a meter on the MPC. It lights when PREAMP is
 above +6 dB.
@@ -84,7 +85,9 @@ above +6 dB.
 
 ## Status
 
-0.1.2: knob pass; built and tested offline; not installed, not seen on the MPC screen.
+0.2.0: 3D skin only; built and tested offline; tested on the MPC Key 61 (MPC OS 3.11.0.12), 2026-12-19 (`tested.json`).
+
+- 0.2.0 (2026-12-18): the 3D pedal skin, with no DSP, parameter or Q-Link change.
 
 - 0.1.2 (2026-12-13) reworks the knobs, with no DSP change:
   - Face knobs: the Charlie Foxtrot cap as the photo shows it (a tall skirt of 18 shallow flutes, a flat satin top
@@ -130,6 +133,8 @@ and Sedgwick Ave (OFL, licences in `tools/fonts/`) are used for the skin art.
 
 ## Changes
 
+* **0.2.0** (2026-12-18): Skin only: the pedal as a path-traced 3D object on a butcher-block desk with a control deck
+  beside it; the Greasy.wtf mark replaces the typed name in the face's channel. No parameter, Q-Link or sound change.
 * **0.1.2** (2026-12-13): Skin only: the knobs redrawn (fluted face caps, value rings on the OURS, EXP and BENT knobs). No DSP change.
 * **0.1.1** (2026-12-12): Skin only: the hand-drawn pedal face. No DSP change.
 * **0.1.0** (2026-12-12): First build.

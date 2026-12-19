@@ -856,6 +856,13 @@ def knob_strip(frames=127, size=KNOB, ring=RED):
     return strip
 
 
+def _pad4(im):
+    """4 clear pixels above and below: the touch area is 48 px high, the key looks as before."""
+    out = Image.new("RGBA", (im.width, im.height + 8), (0, 0, 0, 0))
+    out.paste(im, (0, 4))
+    return out
+
+
 def seg_button(text, on, w, h, panel):
     """One segment of a segmented switch, as Rodent Drive's GUTS page draws them."""
     SS = 3
@@ -920,7 +927,7 @@ def control_layout(ctl, row, col):
         sw = (w - 28 - gap * (n - 1)) // n
         out = []
         for k, t in enumerate(ctl["options"]):
-            out.append(dict(kind="bseg", param=ctl["param"], idx=k, n=n, x=x + 14 + k * (sw + gap), y=y + 58, w=sw, h=40,
+            out.append(dict(kind="bseg", param=ctl["param"], idx=k, n=n, x=x + 14 + k * (sw + gap), y=y + 54, w=sw, h=48,          # 48 px to the finger, the drawn key stays 40
                             text=t, img="bend_seg_%s_%d" % (ctl["param"].lower().replace(" ", "_"), k)))
         return out
     if kind == "toggle":
@@ -936,8 +943,8 @@ def make_assets(spec):
         for col, ctl in enumerate(ctls):
             for wd in control_layout(ctl, row, col):
                 if wd["kind"] == "bseg":
-                    assets[wd["img"] + "_on.png"] = seg_button(wd["text"], True, wd["w"], wd["h"], pal)
-                    assets[wd["img"] + "_off.png"] = seg_button(wd["text"], False, wd["w"], wd["h"], pal)
+                    assets[wd["img"] + "_on.png"] = _pad4(seg_button(wd["text"], True, wd["w"], wd["h"] - 8, pal))
+                    assets[wd["img"] + "_off.png"] = _pad4(seg_button(wd["text"], False, wd["w"], wd["h"] - 8, pal))
     assets["bend_sw_on.png"] = bend_switch(True)
     assets["bend_sw_off.png"] = bend_switch(False)
     return assets

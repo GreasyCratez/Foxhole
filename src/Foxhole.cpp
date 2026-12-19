@@ -217,7 +217,7 @@ private:
         i.name = "Foxhole";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('F', 'x', 't', 'z');   // == "uid" in plugin.json
-        i.version = 102;
+        i.version = 200;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
